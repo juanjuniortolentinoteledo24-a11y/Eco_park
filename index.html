@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO PARK tibac | Innovación y Sostenibilidad</title>
+    <style>
+        /* Estilos Base y Paleta de Colores */
+        :root {
+            --primary-green: #5eb319;
+            --dark-blue: #0b2447;
+            --light-bg: #f4f9f4;
+            --white: #ffffff;
+            --text-dark: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            color: var(--dark-blue);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-blue);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Sección Hero (Principal) */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #1a4b8c 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Contenedores de Sección */
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--dark-blue);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-green);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Cuadrículas de Información */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-green);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+
+        /* Galería de Maquetas */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .gallery img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Equipo */
+        .team-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .team-member {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary-green);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                display: none; /* Para simplificar en móvil, en un proyecto real llevaría menú hamburguesa */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            header {
+                padding: 10px 20px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <div class="logo-container">
+            <img src="1000032950.jpg" alt="Logo ECO PARK tibac" class="logo-img">
+            <div class="logo-text">ECO PARK tibac</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#importancia">Importancia</a></li>
+                <li><a href="#como-se-hace">Metodología</a></li>
+                <li><a href="#maqueta">Nuestra Maqueta</a></li>
+                <li><a href="#equipo">Equipo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección Principal -->
+    <section id="inicio" class="hero">
+        <h1>Transformando el Espacio Urbano</h1>
+        <p>ECO PARK tibac es un proyecto innovador que integra tecnología, modelado 3D y diseño sostenible para crear espacios verdes inteligentes. Nuestro primer gran desafío: La reestructuración ecológica para el distrito de La Victoria.</p>
+    </section>
+
+    <!-- ¿Por qué es necesario? -->
+    <section id="importancia">
+        <h2>¿Por qué es necesario un Parque Ecológico?</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Regulación Climática Urbana</h3>
+                <p>Las ciudades enfrentan el efecto de "isla de calor". Los parques ecológicos no son solo estéticos, son infraestructuras críticas que reducen la temperatura ambiental y purifican el aire mediante la absorción de CO2.</p>
+            </div>
+            <div class="card">
+                <h3>Salud y Bienestar Social</h3>
+                <p>La integración de espacios verdes reduce los niveles de estrés en la población urbana, promueve la actividad física y proporciona zonas seguras de convivencia, mejorando directamente la salud pública.</p>
+            </div>
+            <div class="card">
+                <h3>Sostenibilidad Energética</h3>
+                <p>A diferencia de los parques tradicionales, un parque ecológico utiliza energías renovables (como paneles solares) y sistemas de captación de agua, haciéndolo autosuficiente y reduciendo la carga sobre la ciudad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ¿Cómo se hace y Beneficios -->
+    <section id="como-se-hace" style="background-color: var(--white);">
+        <h2>¿Cómo desarrollamos ECO PARK tibac?</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Nuestra Metodología Híbrida</h3>
+                <p>Crear un parque ecológico requiere planificación rigurosa. Nuestro equipo no solo imagina el espacio, lo diseña con precisión:</p>
+                <br>
+                <ul>
+                    <li style="margin-bottom: 10px;"><strong>1. Análisis del Terreno:</strong> Evaluamos las necesidades específicas de la zona (ej. La Victoria) y su impacto ambiental.</li>
+                    <li style="margin-bottom: 10px;"><strong>2. Modelado 3D Digital:</strong> Antes de mover una sola piedra, creamos simulaciones tridimensionales para analizar la distribución de luz, espacios peatonales y eficiencia de los paneles solares.</li>
+                    <li style="margin-bottom: 10px;"><strong>3. Maquetización Física:</strong> Llevamos los planos digitales al mundo real mediante maquetas a escala, permitiendo evaluar la viabilidad estructural y la integración de elementos como iluminación fotovoltaica y áreas de reciclaje.</li>
+                    <li><strong>4. Implementación Sostenible:</strong> Uso de materiales reciclados, flora nativa (que requiere menos agua) y mobiliario urbano inteligente.</li>
+                </ul>
+            </div>
+            <div style="background-color: var(--light-bg); padding: 30px; border-radius: 10px; border: 1px solid #ddd;">
+                <h3 style="color: var(--primary-green);">Beneficios Directos</h3>
+                <p>✔️ Reducción de la huella de carbono del distrito.</p>
+                <p>✔️ Iluminación nocturna autosostenible mediante paneles solares.</p>
+                <p>✔️ Espacios educativos sobre reciclaje y cuidado ambiental integrados en el diseño.</p>
+                <p>✔️ Revalorización del espacio público para los vecinos de La Victoria.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de la Maqueta -->
+    <section id="maqueta">
+        <h2>Proyecto: La Victoria</h2>
+        <p style="text-align: center; margin-bottom: 30px; font-size: 1.1rem;">Conoce nuestra propuesta física. En esta maqueta demostramos la distribución de áreas verdes, mobiliario urbano con techos protectores y nuestra red de paneles solares para iluminación autónoma.</p>
+        <div class="gallery">
+            <img src="1000025394.jpg" alt="Vista general de la maqueta ECO PARK La Victoria">
+            <img src="1000025396.jpg" alt="Vista superior detallando los paneles solares y vegetación">
+        </div>
+    </section>
+
+    <!-- Equipo -->
+    <section id="equipo" style="background-color: var(--white);">
+        <h2>Nuestro Equipo de Trabajo</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Detrás del modelado 3D, la maquetación y la investigación, se encuentra un equipo comprometido con el desarrollo urbano sostenible:</p>
+        <ul class="team-list">
+            <li class="team-member">Juan Tolentino</li>
+            <li class="team-member">Joel Iman</li>
+            <li class="team-member">Mike Bolivar</li>
+            <li class="team-member">Steven Álvarez</li>
+            <li class="team-member">Jesus Calongos</li>
+        </ul>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 ECO PARK tibac. Todos los derechos reservados.</p>
+        <p style="font-size: 0.9rem; margin-top: 5px;">Diseñado para un futuro más verde.</p>
+    </footer>
+
+</body>
+</html>
